@@ -1,0 +1,284 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-border-main: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+}
+
+:root,
+html.dark {
+  /* Stealth Batcave Monochrome — Obsidian / Gunmetal / Brushed Titanium Silver */
+  --bg: #060607;
+  --surface: #0c0d0f;
+  --surface-elevated: #131518;
+  --text-primary: #f0f2f5;
+  --text-secondary: #98a0aa;
+  --text-muted: #5e656f;
+  --accent: #d4d9df;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(212, 217, 223, 0.08);
+  --accent-border: rgba(212, 217, 223, 0.34);
+  --accent-glow: rgba(235, 240, 245, 0.14);
+  --border: #202328;
+  --border-subtle: #15181c;
+  --border-strong: #393f47;
+  --nav-bg: rgba(6, 6, 7, 0.88);
+  --overlay-bg: rgba(2, 2, 3, 0.82);
+  --cta-bg: #e6e9ed;
+  --cta-fg: #060607;
+  --cta-hover: #ffffff;
+  --grid-line: rgba(212, 217, 223, 0.032);
+
+  /* Contribution ramp — metallic silver / platinum */
+  --contrib-0: #111316;
+  --contrib-1: #2f343b;
+  --contrib-2: #575f69;
+  --contrib-3: #9098a3;
+  --contrib-4: #e6eaf0;
+
+  /* Architecture diagram tokens — graphite & silver */
+  --diag-bg: #08090b;
+  --diag-zone: #0d0f12;
+  --diag-zone-stroke: #262b32;
+  --diag-node: #121418;
+  --diag-node-stroke: #323841;
+  --diag-line: #5b636e;
+  --diag-grid: rgba(212, 217, 223, 0.08);
+}
+
+html.light {
+  /* Tactical Architectural Paper — Crisp Light Slate / Charcoal */
+  --bg: #f3f4f6;
+  --surface: #e8eaed;
+  --surface-elevated: #ffffff;
+  --text-primary: #0b0c0e;
+  --text-secondary: #41464e;
+  --text-muted: #656c76;
+  --accent: #1f2329;
+  --accent-hover: #000000;
+  --accent-soft: rgba(31, 35, 41, 0.07);
+  --accent-border: rgba(31, 35, 41, 0.3);
+  --accent-glow: rgba(31, 35, 41, 0.1);
+  --border: #cfd3d9;
+  --border-subtle: #dcdfe4;
+  --border-strong: #9ca3af;
+  --nav-bg: rgba(243, 244, 246, 0.9);
+  --overlay-bg: rgba(11, 12, 14, 0.45);
+  --cta-bg: #0b0c0e;
+  --cta-fg: #f3f4f6;
+  --cta-hover: #272b31;
+  --grid-line: rgba(17, 24, 39, 0.045);
+
+  /* Contribution ramp — clean graphite scale */
+  --contrib-0: #dcdfe4;
+  --contrib-1: #b4bac4;
+  --contrib-2: #818995;
+  --contrib-3: #4b525c;
+  --contrib-4: #14171a;
+
+  /* Architecture diagram tokens */
+  --diag-bg: #eceef1;
+  --diag-zone: #e2e5e9;
+  --diag-zone-stroke: #bec4cd;
+  --diag-node: #ffffff;
+  --diag-node-stroke: #b5bcc6;
+  --diag-line: #68707c;
+  --diag-grid: rgba(17, 24, 39, 0.09);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  ::selection {
+    background-color: rgba(212, 217, 223, 0.25);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Wide tactical engineering deck container */
+.container-deck,
+.container-editorial {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-deck,
+  .container-editorial {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+/* Subtle CRT scanline texture strictly inside terminal window */
+.terminal-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.014) 3px,
+    transparent 4px
+  );
+}
+
+@layer components {
+  /* Corner reticle bracket accent on key tactical panels */
+  .hud-corners {
+    position: relative;
+  }
+  .hud-corners::before,
+  .hud-corners::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    opacity: 0.72;
+    transition: opacity 180ms ease;
+  }
+  .hud-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top: 1.5px solid var(--accent);
+    border-left: 1.5px solid var(--accent);
+  }
+  .hud-corners::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 1.5px solid var(--accent);
+    border-right: 1.5px solid var(--accent);
+  }
+}
+
+/* Subtle brushed metallic sheen on hero accent text in dark mode */
+.silver-text {
+  background: linear-gradient(180deg, #ffffff 0%, #c9d0d8 60%, #8a929c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.light .silver-text {
+  background: linear-gradient(180deg, #111317 0%, #3a4048 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Blinking block cursor */
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+/* Subtle floating bob for the stealth butler drone */
+@keyframes butler-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-butler-float {
+  animation: butler-float 3.2s ease-in-out infinite;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Dot grid for technical diagram canvas */
+.diagram-canvas-bg {
+  background-color: var(--diag-bg);
+  background-image: radial-gradient(var(--diag-grid) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

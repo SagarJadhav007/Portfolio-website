@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sagar Jadhav">
+  <rect width="64" height="64" fill="#060607"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#D4D9DF" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M12 24 L24 30 L32 18 L40 30 L52 24 L42 40 L32 34 L22 40 Z" fill="#E6E9ED"/>
+</svg>
