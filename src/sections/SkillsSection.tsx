@@ -153,7 +153,7 @@ export function SkillsSection() {
                         ? `inset 0 -2px 0 0 ${brandColor}`
                         : 'none',
                   }}
-                  className="group relative flex flex-col justify-between bg-surface p-3.5 transition-all duration-200 hover:bg-surface-elevated"
+                  className="spotlight-card group relative flex flex-col justify-between bg-surface p-3.5 transition-all duration-200 hover:bg-surface-elevated"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div

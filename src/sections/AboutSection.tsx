@@ -54,10 +54,10 @@ export function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.28, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-            className="hud-corners h-fit border border-border-main bg-surface lg:col-span-5"
+            className="hud-corners spotlight-card h-fit border border-border-main bg-surface lg:col-span-5"
           >
             <div className="flex items-center justify-between border-b border-border-main bg-surface-elevated px-4 py-2.5 font-mono text-[10.5px] tracking-widest uppercase">
-              <span className="text-accent">SYS_SPEC.CFG</span>
+              <span className="text-fg-secondary">SYS_SPEC.CFG</span>
               <span className="text-fg-muted">READONLY</span>
             </div>
             <dl className="divide-y divide-border-subtle font-mono text-[12px]">

@@ -22,83 +22,109 @@
 
 :root,
 html.dark {
-  /* Stealth Batcave Monochrome — Obsidian / Gunmetal / Brushed Titanium Silver */
-  --bg: #060607;
-  --surface: #0c0d0f;
-  --surface-elevated: #131518;
-  --text-primary: #f0f2f5;
-  --text-secondary: #98a0aa;
-  --text-muted: #5e656f;
-  --accent: #d4d9df;
-  --accent-hover: #ffffff;
-  --accent-soft: rgba(212, 217, 223, 0.08);
-  --accent-border: rgba(212, 217, 223, 0.34);
-  --accent-glow: rgba(235, 240, 245, 0.14);
-  --border: #202328;
-  --border-subtle: #15181c;
-  --border-strong: #393f47;
-  --nav-bg: rgba(6, 6, 7, 0.88);
-  --overlay-bg: rgba(2, 2, 3, 0.82);
-  --cta-bg: #e6e9ed;
-  --cta-fg: #060607;
-  --cta-hover: #ffffff;
-  --grid-line: rgba(212, 217, 223, 0.032);
+  /* Noir "night" palette */
+  --bg: #050608;
+  --surface: #101319;
+  --surface-elevated: #171b23;
+  --border: #2a303a;
+  --border-subtle: #1b2029;
+  --border-strong: #414957;
+  --text-primary: #e8ebf0;
+  --text-secondary: #bcc3ce;
+  --text-muted: #9ba3af;
 
-  /* Contribution ramp — metallic silver / platinum */
-  --contrib-0: #111316;
-  --contrib-1: #2f343b;
-  --contrib-2: #575f69;
-  --contrib-3: #9098a3;
-  --contrib-4: #e6eaf0;
+  /* Moonlight accent — used strictly for hover, focus & active states */
+  --accent: #8fb4d9;
+  --accent-hover: #acc9e6;
+  --accent-soft: rgba(143, 180, 217, 0.11);
+  --accent-border: rgba(143, 180, 217, 0.42);
+  --accent-glow: rgba(143, 180, 217, 0.16);
 
-  /* Architecture diagram tokens — graphite & silver */
-  --diag-bg: #08090b;
-  --diag-zone: #0d0f12;
-  --diag-zone-stroke: #262b32;
-  --diag-node: #121418;
-  --diag-node-stroke: #323841;
-  --diag-line: #5b636e;
-  --diag-grid: rgba(212, 217, 223, 0.08);
+  /* Brushed silver primary button gradient */
+  --cta-bg: #d9dfe8;
+  --cta-fg: #0c0e12;
+  --cta-hover: #f0f3f7;
+  --cta-gradient: linear-gradient(135deg, #f5f7fa 0%, #cfd6e0 48%, #9fa8b6 100%);
+  --cta-gradient-hover: linear-gradient(135deg, #ffffff 0%, #e1e6ee 50%, #b5becb 100%);
+
+  /* Metallic heading gradient */
+  --metal-gradient: linear-gradient(180deg, #ffffff 0%, #e2e6ed 48%, #97a0ad 100%);
+
+  /* Spotlight & card chrome */
+  --spotlight-color: rgba(143, 180, 217, 0.085);
+  --card-shadow: none;
+  --nav-bg: rgba(5, 6, 8, 0.9);
+  --overlay-bg: rgba(3, 4, 6, 0.84);
+  --grid-line: rgba(232, 235, 240, 0.028);
+
+  /* Contribution heatmap ramp — monochrome silver-graphite (dark) */
+  --contrib-0: #141820;
+  --contrib-1: #323a48;
+  --contrib-2: #576274;
+  --contrib-3: #8894a6;
+  --contrib-4: #dce2ea;
+
+  /* Architecture diagram tokens (dark) */
+  --diag-bg: #080a0e;
+  --diag-zone: #0f1218;
+  --diag-zone-stroke: #2c333f;
+  --diag-node: #141820;
+  --diag-node-stroke: #384150;
+  --diag-line: #687385;
+  --diag-grid: rgba(143, 180, 217, 0.08);
 }
 
 html.light {
-  /* Tactical Architectural Paper — Crisp Light Slate / Charcoal */
-  --bg: #f3f4f6;
-  --surface: #e8eaed;
-  --surface-elevated: #ffffff;
-  --text-primary: #0b0c0e;
-  --text-secondary: #41464e;
-  --text-muted: #656c76;
-  --accent: #1f2329;
-  --accent-hover: #000000;
-  --accent-soft: rgba(31, 35, 41, 0.07);
-  --accent-border: rgba(31, 35, 41, 0.3);
-  --accent-glow: rgba(31, 35, 41, 0.1);
-  --border: #cfd3d9;
-  --border-subtle: #dcdfe4;
-  --border-strong: #9ca3af;
-  --nav-bg: rgba(243, 244, 246, 0.9);
-  --overlay-bg: rgba(11, 12, 14, 0.45);
-  --cta-bg: #0b0c0e;
-  --cta-fg: #f3f4f6;
-  --cta-hover: #272b31;
-  --grid-line: rgba(17, 24, 39, 0.045);
+  /* Crisp "platinum daylight" palette — luminous, sharp, and high-contrast */
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-elevated: #f8fafc;
+  --border: #d5dbe3;
+  --border-subtle: #e5e9ef;
+  --border-strong: #a8b3c2;
+  --text-primary: #0a0d12;
+  --text-secondary: #2c3440;
+  --text-muted: #505a69;
 
-  /* Contribution ramp — clean graphite scale */
-  --contrib-0: #dcdfe4;
-  --contrib-1: #b4bac4;
-  --contrib-2: #818995;
-  --contrib-3: #4b525c;
-  --contrib-4: #14171a;
+  /* Crisp daylight moonlight accent — hover, focus & active states */
+  --accent: #1d4e89;
+  --accent-hover: #153c6b;
+  --accent-soft: rgba(29, 78, 137, 0.085);
+  --accent-border: rgba(29, 78, 137, 0.42);
+  --accent-glow: rgba(29, 78, 137, 0.14);
 
-  /* Architecture diagram tokens */
-  --diag-bg: #eceef1;
-  --diag-zone: #e2e5e9;
-  --diag-zone-stroke: #bec4cd;
+  /* Polished gunmetal-obsidian primary button */
+  --cta-bg: #141a23;
+  --cta-fg: #ffffff;
+  --cta-hover: #05070a;
+  --cta-gradient: linear-gradient(135deg, #2b3646 0%, #151b24 52%, #070a0f 100%);
+  --cta-gradient-hover: linear-gradient(135deg, #1d4e89 0%, #163b67 52%, #0d2440 100%);
+
+  /* Sharp polished-steel heading gradient */
+  --metal-gradient: linear-gradient(180deg, #0a0d12 0%, #1e293b 65%, #475569 100%);
+
+  /* Spotlight & crisp card separation off the airy platinum page */
+  --spotlight-color: rgba(29, 78, 137, 0.065);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.055);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --overlay-bg: rgba(10, 13, 18, 0.42);
+  --grid-line: rgba(15, 23, 42, 0.036);
+
+  /* Contribution heatmap ramp — crisp cool slate to moonlight blue */
+  --contrib-0: #e4e9f0;
+  --contrib-1: #b6c6d9;
+  --contrib-2: #7596ba;
+  --contrib-3: #3b6998;
+  --contrib-4: #1d4e89;
+
+  /* Architecture diagram tokens (light) */
+  --diag-bg: #f4f6fa;
+  --diag-zone: #eaedf3;
+  --diag-zone-stroke: #c3ccd8;
   --diag-node: #ffffff;
-  --diag-node-stroke: #b5bcc6;
-  --diag-line: #68707c;
-  --diag-grid: rgba(17, 24, 39, 0.09);
+  --diag-node-stroke: #b4bfce;
+  --diag-line: #5b697c;
+  --diag-grid: rgba(29, 78, 137, 0.09);
 }
 
 @layer base {
@@ -126,7 +152,7 @@ html.light {
   }
 
   ::selection {
-    background-color: rgba(212, 217, 223, 0.25);
+    background-color: var(--accent-soft);
     color: var(--text-primary);
   }
 
@@ -149,7 +175,6 @@ html.light {
   }
 }
 
-/* Wide tactical engineering deck container */
 .container-deck,
 .container-editorial {
   width: 100%;
@@ -168,21 +193,21 @@ html.light {
   }
 }
 
-/* Subtle CRT scanline texture strictly inside terminal window */
 .terminal-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
     transparent,
     transparent 2px,
-    rgba(255, 255, 255, 0.014) 3px,
+    rgba(232, 235, 240, 0.014) 3px,
     transparent 4px
   );
 }
 
 @layer components {
-  /* Corner reticle bracket accent on key tactical panels */
+  /* Subtle corner reticle brackets — neutral silver at rest, moonlight on hover */
   .hud-corners {
     position: relative;
+    box-shadow: var(--card-shadow);
   }
   .hud-corners::before,
   .hud-corners::after {
@@ -191,35 +216,73 @@ html.light {
     width: 9px;
     height: 9px;
     pointer-events: none;
-    opacity: 0.72;
-    transition: opacity 180ms ease;
+    opacity: 0.55;
+    transition: border-color 180ms ease, opacity 180ms ease;
   }
   .hud-corners::before {
     top: -1px;
     left: -1px;
-    border-top: 1.5px solid var(--accent);
-    border-left: 1.5px solid var(--accent);
+    border-top: 1.5px solid var(--border-strong);
+    border-left: 1.5px solid var(--border-strong);
   }
   .hud-corners::after {
     bottom: -1px;
     right: -1px;
-    border-bottom: 1.5px solid var(--accent);
-    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--border-strong);
+    border-right: 1.5px solid var(--border-strong);
   }
-}
+  .hud-corners:hover::before,
+  .hud-corners:hover::after,
+  .hud-corners:focus-within::before,
+  .hud-corners:focus-within::after {
+    border-color: var(--accent);
+    opacity: 0.95;
+  }
 
-/* Subtle brushed metallic sheen on hero accent text in dark mode */
-.silver-text {
-  background: linear-gradient(180deg, #ffffff 0%, #c9d0d8 60%, #8a929c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-html.light .silver-text {
-  background: linear-gradient(180deg, #111317 0%, #3a4048 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Subtle metallic gradient for hero name & section headings */
+  .metallic-title,
+  .silver-text {
+    background: var(--metal-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Brushed metallic gradient for primary buttons */
+  .metallic-btn {
+    background-image: var(--cta-gradient);
+    color: var(--cta-fg);
+    border: 1px solid var(--border-strong);
+    transition: background-image 180ms ease, border-color 180ms ease, filter 180ms ease;
+  }
+  .metallic-btn:hover {
+    background-image: var(--cta-gradient-hover);
+    border-color: var(--accent);
+  }
+
+  /* Cursor spotlight overlay — strictly OFF on touch / coarse-pointer devices */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spotlight-color),
+      transparent 70%
+    );
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+  }
 }
 
 /* Blinking block cursor */
@@ -236,7 +299,6 @@ html.light .silver-text {
   animation: caret-blink 1s step-end infinite;
 }
 
-/* Subtle floating bob for the stealth butler drone */
 @keyframes butler-float {
   0%, 100% {
     transform: translateY(0px);
@@ -250,7 +312,6 @@ html.light .silver-text {
   animation: butler-float 3.2s ease-in-out infinite;
 }
 
-/* Scrollbar refinement */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -268,7 +329,6 @@ html.light .silver-text {
   background: var(--accent);
 }
 
-/* Dot grid for technical diagram canvas */
 .diagram-canvas-bg {
   background-color: var(--diag-bg);
   background-image: radial-gradient(var(--diag-grid) 1px, transparent 1px);

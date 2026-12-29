@@ -16,11 +16,11 @@ export function SectionHeader({ command, title, rightSlot }: SectionHeaderProps)
       className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-border-main pb-3"
     >
       <div>
-        <div className="mb-1.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.14em] text-accent uppercase">
-          <span className="inline-block h-1.5 w-1.5 bg-accent" aria-hidden="true" />
+        <div className="mb-1.5 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.14em] text-fg-muted uppercase">
+          <span className="inline-block h-1.5 w-1.5 bg-border-strong" aria-hidden="true" />
           <span>{command}</span>
         </div>
-        <h2 className="text-[24px] leading-[1.06] font-bold tracking-[-0.03em] text-fg uppercase sm:text-[30px]">
+        <h2 className="metallic-title text-[24px] leading-[1.06] font-bold tracking-[-0.03em] uppercase sm:text-[30px]">
           {title}
         </h2>
       </div>

@@ -36,7 +36,7 @@ export function ExperienceSection() {
           {/* Left: Folder Explorer */}
           <div className="flex flex-col bg-surface lg:col-span-4">
             <div className="flex items-center justify-between border-b border-border-main bg-surface-elevated px-4 py-2.5 font-mono text-[10.5px] tracking-widest uppercase">
-              <span className="text-accent">~/experience</span>
+              <span className="text-fg-secondary">~/experience</span>
               <span className="text-fg-muted">LS -LA</span>
             </div>
 
@@ -105,7 +105,7 @@ export function ExperienceSection() {
           </div>
 
           {/* Right: Opened Folder Details */}
-          <div className="hud-corners flex min-h-[340px] flex-col bg-bg lg:col-span-8">
+          <div className="hud-corners spotlight-card flex min-h-[340px] flex-col bg-bg lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-main bg-surface-elevated px-4 py-2.5 font-mono text-[10.5px]">
               <span className="inline-flex items-center gap-2 text-fg-secondary">
                 <FileCode2 className="h-3.5 w-3.5 text-accent" />
@@ -135,7 +135,7 @@ export function ExperienceSection() {
                       </p>
                     </div>
                     <div className="flex flex-col items-start gap-1 font-mono text-[11px] text-fg-muted sm:items-end">
-                      <span className="text-accent">{selected.period}</span>
+                      <span className="text-fg-secondary">{selected.period}</span>
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3 w-3" />
                         {selected.location}

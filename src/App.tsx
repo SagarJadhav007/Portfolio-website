@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { useTheme } from './hooks/useTheme';
+import { useCardSpotlight } from './hooks/useCardSpotlight';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ScrollProgress } from './components/layout/ScrollProgress';
@@ -26,6 +27,7 @@ function RouteLoadingFallback() {
 
 function AppShell() {
   const { theme, toggleTheme } = useTheme();
+  useCardSpotlight();
   const [commandOpen, setCommandOpen] = useState(false);
   const [butlerEnabled, setButlerEnabled] = useState(true);
   const location = useLocation();
@@ -78,7 +80,7 @@ function AppShell() {
         </AnimatePresence>
       </div>
 
-      <Footer />
+      <Footer theme={theme} />
 
       <CommandPalette
         open={commandOpen}

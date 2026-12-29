@@ -100,7 +100,7 @@ export default function ProjectDetailPage() {
             </span>
           </div>
 
-          <h1 className="mt-4 text-[36px] leading-[1.02] font-bold tracking-[-0.035em] text-fg uppercase sm:text-[52px]">
+          <h1 className="metallic-title mt-4 text-[36px] leading-[1.02] font-bold tracking-[-0.035em] uppercase sm:text-[52px]">
             {project.title}
           </h1>
           <p className="mt-3 max-w-[66ch] text-[17px] leading-[1.6] text-fg-secondary">
@@ -122,7 +122,7 @@ export default function ProjectDetailPage() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[var(--cta-bg)] px-5 py-2.5 font-mono text-[12px] font-semibold tracking-wider text-[var(--cta-fg)] uppercase transition-colors hover:bg-[var(--cta-hover)]"
+                className="metallic-btn inline-flex items-center gap-2 px-5 py-2.5 font-mono text-[12px] font-semibold tracking-wider uppercase"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>Live Demo</span>

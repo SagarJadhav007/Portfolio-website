@@ -62,20 +62,20 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
             <div>
               {/* Status Line */}
               <div className="mb-6 inline-flex items-center gap-2.5 border border-border-main bg-surface px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] text-fg-secondary uppercase">
-                <span className="h-1.5 w-1.5 bg-accent shadow-[0_0_8px_var(--accent)]" />
+                <span className="h-1.5 w-1.5 bg-fg-secondary" />
                 <span>SYS_ONLINE</span>
                 <span className="text-border-strong">|</span>
-                <span className="text-accent">BACKEND · CLOUD · DEVOPS</span>
+                <span className="text-fg-muted">BACKEND · CLOUD · DEVOPS</span>
               </div>
 
-              {/* Display Name */}
-              <h1 className="text-[46px] leading-[0.95] font-bold tracking-[-0.04em] text-fg uppercase sm:text-[62px] lg:text-[68px]">
+              {/* Display Name with subtle metallic gradient */}
+              <h1 className="metallic-title text-[46px] leading-[0.95] font-bold tracking-[-0.04em] uppercase sm:text-[62px] lg:text-[68px]">
                 Sagar
                 <br />
-                <span className="silver-text">Jadhav</span>
+                Jadhav
                 <span
                   aria-hidden="true"
-                  className="animate-caret ml-2 inline-block h-[0.72em] w-[0.22em] translate-y-[0.04em] bg-accent"
+                  className="animate-caret ml-2 inline-block h-[0.72em] w-[0.22em] translate-y-[0.04em] bg-fg"
                 />
               </h1>
 
@@ -89,7 +89,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                 <button
                   type="button"
                   onClick={() => scrollToSection('projects')}
-                  className="inline-flex cursor-pointer items-center gap-2 bg-[var(--cta-bg)] px-5 py-3 font-mono text-[12px] font-semibold tracking-[0.06em] text-[var(--cta-fg)] uppercase transition-colors hover:bg-[var(--cta-hover)]"
+                  className="metallic-btn inline-flex cursor-pointer items-center gap-2 px-5 py-3 font-mono text-[12px] font-semibold tracking-[0.06em] uppercase"
                 >
                   <Terminal className="h-3.5 w-3.5" />
                   <span>./view_systems</span>
@@ -159,7 +159,7 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
               </div>
               <div className="border-r border-border-main px-3 py-2.5">
                 <p className="text-[9.5px] tracking-widest text-fg-muted uppercase">CLOCK_IST</p>
-                <p className="mt-0.5 text-[11.5px] font-medium text-accent tabular-nums">
+                <p className="mt-0.5 text-[11.5px] font-medium text-fg tabular-nums">
                   {time || '--:--:--'}
                 </p>
               </div>

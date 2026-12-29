@@ -36,12 +36,12 @@ export function ProjectsSection() {
                 delay: (index % 2) * 0.04,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="hud-corners group flex flex-col border border-border-main bg-surface transition-colors duration-200 hover:border-accent/60"
+              className="hud-corners spotlight-card group flex flex-col border border-border-main bg-surface transition-colors duration-200 hover:border-accent/60"
             >
               {/* Compact Top Telemetry Bar */}
               <div className="flex items-center justify-between border-b border-border-main bg-surface-elevated px-3 py-1.5 font-mono text-[10px]">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="font-semibold text-accent">PROC_{project.number}</span>
+                  <span className="font-semibold text-fg-secondary transition-colors group-hover:text-accent">PROC_{project.number}</span>
                   <span className="text-border-strong">//</span>
                   <span className="truncate text-fg-muted">{project.domainLabel}</span>
                 </div>
@@ -105,7 +105,7 @@ export function ProjectsSection() {
                 <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-2.5 font-mono">
                   <Link
                     to={`/projects/${project.slug}`}
-                    className="text-[10.5px] font-medium tracking-wider text-accent uppercase hover:underline"
+                    className="text-[10.5px] font-medium tracking-wider text-fg-secondary uppercase transition-colors hover:text-accent hover:underline"
                   >
                     CASE_STUDY -&gt;
                   </Link>

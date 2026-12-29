@@ -310,7 +310,7 @@ export function GitHubActivitySection() {
                   className={`px-4 py-3 ${i < 4 ? 'border-b border-r border-border-main sm:border-b-0' : ''}`}
                 >
                   <p className="text-[9.5px] tracking-widest text-fg-muted">{stat.label}</p>
-                  <p className="mt-0.5 text-[18px] font-semibold text-accent tabular-nums">
+                  <p className="mt-0.5 text-[18px] font-semibold text-fg tabular-nums">
                     {stat.value}
                   </p>
                 </div>

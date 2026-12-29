@@ -27,7 +27,7 @@ export function NotFoundPage({
           <div className="mt-7">
             <Link
               to="/"
-              className="inline-flex items-center gap-2 bg-[var(--cta-bg)] px-5 py-2.5 font-mono text-[12px] font-semibold tracking-wider text-[var(--cta-fg)] uppercase transition-colors hover:bg-[var(--cta-hover)]"
+              className="metallic-btn inline-flex items-center gap-2 px-5 py-2.5 font-mono text-[12px] font-semibold tracking-wider uppercase"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>cd /home</span>

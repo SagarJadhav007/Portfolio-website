@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sagar Jadhav">
-  <rect width="64" height="64" fill="#060607"/>
-  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#D4D9DF" stroke-width="2" stroke-opacity="0.55"/>
-  <path d="M12 24 L24 30 L32 18 L40 30 L52 24 L42 40 L32 34 L22 40 Z" fill="#E6E9ED"/>
+  <rect width="64" height="64" fill="#050608"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#8FB4D9" stroke-width="1.8" stroke-opacity="0.65"/>
+  <path d="M16 20 L30 32 L16 44" fill="none" stroke="#E8EBF0" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <rect x="34" y="40" width="14" height="4.5" fill="#9BA3AF"/>
 </svg>

@@ -68,13 +68,13 @@ export function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="hud-corners border border-border-strong bg-surface"
+          className="hud-corners spotlight-card border border-border-strong bg-surface"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left: Warm Coffee Pour Scene */}
             <div className="flex flex-col justify-between border-b border-border-main bg-bg/75 p-5 sm:p-6 lg:col-span-5 lg:border-r lg:border-b-0">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.14em] text-[#8CE0C5] uppercase">
+                <p className="font-mono text-[11px] tracking-[0.14em] text-fg-muted uppercase">
                   // OVER_A_CUP_OF_COFFEE
                 </p>
                 <h3 className="mt-2 text-[26px] leading-[1.12] font-bold tracking-[-0.03em] text-fg uppercase sm:text-[30px]">
@@ -103,8 +103,8 @@ export function ContactSection() {
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#D99559]" />
-                      <span className="text-[#D99559]">COPIED EMAIL</span>
+                      <Check className="h-3.5 w-3.5 text-accent" />
+                      <span className="text-accent">COPIED EMAIL</span>
                     </>
                   ) : (
                     <>
@@ -121,7 +121,7 @@ export function ContactSection() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="flex items-center justify-between border-b border-border-subtle pb-3 font-mono text-[10.5px] tracking-widest uppercase">
                   <span className="text-fg-muted">COMPOSE_DISPATCH.TXT</span>
-                  <span className="text-[#EA8EA0]">
+                  <span className={isPouring || sent ? 'text-accent' : 'text-fg-muted'}>
                     {isPouring ? '● POURING' : sent ? '● READY' : '○ IDLE'}
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export function ContactSection() {
                         triggerPour();
                       }}
                       placeholder="Bruce Wayne"
-                      className="w-full border border-border-main bg-bg px-3.5 py-2.5 font-mono text-[12.5px] text-fg placeholder:text-fg-muted/60 transition-colors focus:border-[#D99559] focus:outline-none"
+                      className="w-full border border-border-main bg-bg px-3.5 py-2.5 font-mono text-[12.5px] text-fg placeholder:text-fg-muted/70 transition-colors focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
@@ -162,7 +162,7 @@ export function ContactSection() {
                         triggerPour();
                       }}
                       placeholder="you@domain.com"
-                      className="w-full border border-border-main bg-bg px-3.5 py-2.5 font-mono text-[12.5px] text-fg placeholder:text-fg-muted/60 transition-colors focus:border-[#D99559] focus:outline-none"
+                      className="w-full border border-border-main bg-bg px-3.5 py-2.5 font-mono text-[12.5px] text-fg placeholder:text-fg-muted/70 transition-colors focus:border-accent focus:outline-none"
                     />
                   </div>
                 </div>
@@ -182,14 +182,14 @@ export function ContactSection() {
                       triggerPour();
                     }}
                     placeholder="Tell me about the system you're building, a role, or just say hi..."
-                    className="w-full resize-none border border-border-main bg-bg px-3.5 py-3 font-mono text-[12.5px] leading-relaxed text-fg placeholder:text-fg-muted/60 transition-colors focus:border-[#D99559] focus:outline-none"
+                    className="w-full resize-none border border-border-main bg-bg px-3.5 py-3 font-mono text-[12.5px] leading-relaxed text-fg placeholder:text-fg-muted/70 transition-colors focus:border-accent focus:outline-none"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center gap-2 bg-[#D99559] px-5 py-3 font-mono text-[12px] font-semibold tracking-[0.06em] text-[#0D0A08] uppercase transition-colors hover:bg-[#E7AB72]"
+                    className="metallic-btn inline-flex cursor-pointer items-center gap-2 px-5 py-3 font-mono text-[12px] font-semibold tracking-[0.06em] uppercase"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>{sent ? 'Opening Mail Client...' : 'Send Message'}</span>
@@ -205,12 +205,12 @@ export function ContactSection() {
                 </div>
 
                 {sent && (
-                  <p className="border-l-2 border-[#D99559] bg-[#D99559]/10 px-3 py-2 font-mono text-[11.5px] text-fg-secondary">
+                  <p className="border-l-2 border-accent bg-accent-soft px-3 py-2 font-mono text-[11.5px] text-fg-secondary">
                     Draft prepared in your mail client. If it didn&rsquo;t open, copy{' '}
                     <button
                       type="button"
                       onClick={() => void copy(PROFILE.email)}
-                      className="cursor-pointer underline text-[#E5A96E]"
+                      className="cursor-pointer text-accent underline"
                     >
                       {PROFILE.email}
                     </button>{' '}

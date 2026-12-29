@@ -15,12 +15,10 @@ interface NavbarProps {
 }
 
 const SECTION_LINKS = [
-  { id: 'about', label: '01_ABOUT' },
-  { id: 'experience', label: '02_EXP' },
-  { id: 'projects', label: '03_PROJECTS' },
-  { id: 'skills', label: '04_STACK' },
-  { id: 'github', label: '05_GITHUB' },
-  { id: 'contact', label: '06_CONTACT' },
+  { id: 'experience', label: 'EXPERIENCE' },
+  { id: 'projects', label: 'PROJECTS' },
+  { id: 'skills', label: 'STACK' },
+  { id: 'contact', label: 'CONTACT' },
 ] as const;
 
 export function Navbar({
@@ -54,7 +52,7 @@ export function Navbar({
       { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
     );
 
-    const targets = ['about', 'experience', 'projects', 'skills', 'github', 'contact']
+    const targets = ['experience', 'projects', 'skills', 'contact']
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
@@ -93,14 +91,14 @@ export function Navbar({
           }}
           className="group flex items-center gap-3 font-mono text-[13px] font-semibold tracking-[0.08em] text-fg uppercase"
         >
-          <span className="flex h-7 w-7 items-center justify-center border border-accent bg-accent-soft text-[11px] font-bold text-accent">
+          <span className="flex h-7 w-7 items-center justify-center border border-border-strong bg-surface text-[11px] font-bold text-fg transition-colors group-hover:border-accent group-hover:text-accent">
             &gt;_
           </span>
           <span>
-            SAGAR<span className="text-accent">.SYS</span>
+            SAGAR<span className="text-fg-muted transition-colors group-hover:text-accent">.SYS</span>
           </span>
           <span className="hidden items-center gap-1.5 border-l border-border-main pl-3 text-[10px] font-normal tracking-wider text-fg-muted lg:inline-flex">
-            <span className="h-1.5 w-1.5 bg-accent" />
+            <span className="h-1.5 w-1.5 bg-fg-muted" />
             NODE: BOM-01
           </span>
         </Link>
