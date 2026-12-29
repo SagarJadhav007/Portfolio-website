@@ -176,7 +176,7 @@ export function GitHubActivitySection() {
     >
       <div className="container-deck">
         <SectionHeader
-          command="04 // COMMIT_TELEMETRY"
+          command="05 // COMMIT_TELEMETRY"
           title="GitHub Activity"
           rightSlot={
             <a

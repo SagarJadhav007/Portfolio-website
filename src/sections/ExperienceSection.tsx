@@ -23,7 +23,7 @@ export function ExperienceSection() {
     >
       <div className="container-deck">
         <SectionHeader
-          command="05 // EXPERIENCE_ARCHIVE"
+          command="02 // EXPERIENCE_ARCHIVE"
           title="Experience"
           rightSlot={
             <span className="font-mono text-[11px] text-fg-muted">

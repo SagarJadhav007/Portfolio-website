@@ -3,9 +3,12 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
-import { InteractiveTerminal } from '../components/ui/InteractiveTerminal';
+import type { Theme } from '../types';
+import { IllustratedRoom } from '../components/ui/IllustratedRoom';
+import { TerminalModal } from '../components/ui/TerminalModal';
 
 interface HeroSectionProps {
+  theme: Theme;
   onToggleTheme?: () => void;
 }
 
@@ -23,8 +26,9 @@ function formatMumbaiTime(): string {
   }
 }
 
-export function HeroSection({ onToggleTheme }: HeroSectionProps) {
+export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
   const [time, setTime] = useState(formatMumbaiTime);
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const { copied, copy } = useCopyToClipboard();
 
   useEffect(() => {
@@ -32,9 +36,13 @@ export function HeroSection({ onToggleTheme }: HeroSectionProps) {
     return () => window.clearInterval(id);
   }, []);
 
-  const scrollToProjects = () => {
-    const el = document.getElementById('projects');
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const openAlfred = () => {
+    window.dispatchEvent(new Event('open-alfred-chat'));
   };
 
   return (
@@ -43,13 +51,13 @@ export function HeroSection({ onToggleTheme }: HeroSectionProps) {
       className="relative flex min-h-[calc(100svh-56px)] items-center border-b border-border-main py-8 lg:py-10"
     >
       <div className="container-deck">
-        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left: Bold Identity & Telemetry */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Left side kept exactly as before */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-between lg:col-span-6"
+            className="flex flex-col justify-between lg:col-span-5"
           >
             <div>
               {/* Status Line */}
@@ -80,7 +88,7 @@ export function HeroSection({ onToggleTheme }: HeroSectionProps) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={scrollToProjects}
+                  onClick={() => scrollToSection('projects')}
                   className="inline-flex cursor-pointer items-center gap-2 bg-[var(--cta-bg)] px-5 py-3 font-mono text-[12px] font-semibold tracking-[0.06em] text-[var(--cta-fg)] uppercase transition-colors hover:bg-[var(--cta-hover)]"
                 >
                   <Terminal className="h-3.5 w-3.5" />
@@ -165,17 +173,30 @@ export function HeroSection({ onToggleTheme }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Right: Live Interactive Kernel Terminal */}
+          {/* Right: Interactive Illustrated Room (drops below name on mobile) */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            className="lg:col-span-7"
           >
-            <InteractiveTerminal onToggleTheme={onToggleTheme} />
+            <IllustratedRoom
+              theme={theme}
+              onOpenTerminal={() => setTerminalOpen(true)}
+              onOpenAlfred={openAlfred}
+              onScrollToProjects={() => scrollToSection('projects')}
+              onScrollToBookshelf={() => scrollToSection('skills')}
+            />
           </motion.div>
         </div>
       </div>
+
+      {/* Laptop Hotspot opens the existing InteractiveTerminal with all current commands */}
+      <TerminalModal
+        open={terminalOpen}
+        onClose={() => setTerminalOpen(false)}
+        onToggleTheme={onToggleTheme}
+      />
     </section>
   );
 }

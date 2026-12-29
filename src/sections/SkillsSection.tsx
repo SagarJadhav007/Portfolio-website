@@ -82,7 +82,7 @@ export function SkillsSection() {
     >
       <div className="container-deck">
         <SectionHeader
-          command="02 // MODULE_REGISTRY"
+          command="04 // MODULE_REGISTRY"
           title="Tech Stack"
           rightSlot={
             <span className="font-mono text-[11px] text-fg-muted">

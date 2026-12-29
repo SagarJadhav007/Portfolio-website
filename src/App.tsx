@@ -70,7 +70,7 @@ function AppShell() {
         <AnimatePresence mode="wait">
           <Suspense fallback={<RouteLoadingFallback />}>
             <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage onToggleTheme={toggleTheme} />} />
+              <Route path="/" element={<HomePage theme={theme} onToggleTheme={toggleTheme} />} />
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

@@ -1,20 +1,22 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import type { Theme } from '../types';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { HeroSection } from '../sections/HeroSection';
 import { AboutSection } from '../sections/AboutSection';
-import { SkillsSection } from '../sections/SkillsSection';
-import { ProjectsSection } from '../sections/ProjectsSection';
-import { GitHubActivitySection } from '../sections/GitHubActivitySection';
 import { ExperienceSection } from '../sections/ExperienceSection';
+import { ProjectsSection } from '../sections/ProjectsSection';
+import { SkillsSection } from '../sections/SkillsSection';
+import { GitHubActivitySection } from '../sections/GitHubActivitySection';
 import { ContactSection } from '../sections/ContactSection';
 
 interface HomePageProps {
+  theme: Theme;
   onToggleTheme?: () => void;
 }
 
-export function HomePage({ onToggleTheme }: HomePageProps) {
+export function HomePage({ theme, onToggleTheme }: HomePageProps) {
   const { hash } = useLocation();
 
   useDocumentMeta({
@@ -40,12 +42,12 @@ export function HomePage({ onToggleTheme }: HomePageProps) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <HeroSection onToggleTheme={onToggleTheme} />
+      <HeroSection theme={theme} onToggleTheme={onToggleTheme} />
       <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <GitHubActivitySection />
       <ExperienceSection />
+      <ProjectsSection />
+      <SkillsSection />
+      <GitHubActivitySection />
       <ContactSection />
     </motion.main>
   );

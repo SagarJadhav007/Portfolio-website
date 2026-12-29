@@ -41,9 +41,19 @@ export const SECTION_PROMPTS: Record<string, SectionPromptConfig> = {
       'How does he approach learning systems?',
     ],
   },
+  experience: {
+    id: 'experience',
+    label: '02 // EXPERIENCE',
+    dialogue: 'Want details on his internships at Capgemini, Small Fare, or Indus Guru?',
+    suggestions: [
+      'What did Sagar do at Capgemini?',
+      'Tell me about Small Fare & Redis',
+      'What are his AWS certifications?',
+    ],
+  },
   skills: {
     id: 'skills',
-    label: '02 // TECH_STACK',
+    label: '04 // TECH_STACK',
     dialogue: 'Curious about his DevOps, cloud, or backend stack?',
     suggestions: [
       'What DevOps & cloud tools does he use?',
@@ -63,22 +73,12 @@ export const SECTION_PROMPTS: Record<string, SectionPromptConfig> = {
   },
   github: {
     id: 'github',
-    label: '04 // TELEMETRY',
+    label: '05 // TELEMETRY',
     dialogue: 'Inspecting commit telemetry? I can summarize his repos.',
     suggestions: [
       'Where can I view his GitHub?',
       'Which repositories are highlighted here?',
       'What kind of systems does he build?',
-    ],
-  },
-  experience: {
-    id: 'experience',
-    label: '05 // EXPERIENCE',
-    dialogue: 'Want details on his internships at Capgemini, Small Fare, or Indus Guru?',
-    suggestions: [
-      'What did Sagar do at Capgemini?',
-      'Tell me about Small Fare & Redis',
-      'What are his AWS certifications?',
     ],
   },
   contact: {

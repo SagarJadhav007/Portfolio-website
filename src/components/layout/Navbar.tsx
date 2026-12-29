@@ -16,9 +16,11 @@ interface NavbarProps {
 
 const SECTION_LINKS = [
   { id: 'about', label: '01_ABOUT' },
-  { id: 'skills', label: '02_STACK' },
-  { id: 'projects', label: '03_SYSTEMS' },
-  { id: 'contact', label: '04_CONTACT' },
+  { id: 'experience', label: '02_EXP' },
+  { id: 'projects', label: '03_PROJECTS' },
+  { id: 'skills', label: '04_STACK' },
+  { id: 'github', label: '05_GITHUB' },
+  { id: 'contact', label: '06_CONTACT' },
 ] as const;
 
 export function Navbar({
@@ -52,7 +54,7 @@ export function Navbar({
       { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
     );
 
-    const targets = ['about', 'skills', 'projects', 'contact']
+    const targets = ['about', 'experience', 'projects', 'skills', 'github', 'contact']
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
@@ -114,7 +116,7 @@ export function Navbar({
                   type="button"
                   onClick={() => handleSectionClick(item.id)}
                   className={cn(
-                    'relative cursor-pointer border-r border-border-main px-3.5 py-[18px] font-mono text-[11px] tracking-[0.06em] transition-colors',
+                    'relative cursor-pointer border-r border-border-main px-2.5 py-[18px] font-mono text-[10.5px] tracking-[0.05em] transition-colors lg:px-3 lg:text-[11px]',
                     isActive
                       ? 'bg-accent-soft text-accent'
                       : 'text-fg-secondary hover:bg-surface hover:text-fg',
