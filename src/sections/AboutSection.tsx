@@ -58,7 +58,7 @@ export function AboutSection() {
           >
             <div className="flex items-center justify-between border-b border-border-main bg-surface-elevated px-4 py-2.5 font-mono text-[10.5px] tracking-widest uppercase">
               <span className="text-accent">SYS_SPEC.CFG</span>
-              <span className="text-fg-muted">READONLY</span>
+              <span className="text-status">READONLY</span>
             </div>
             <dl className="divide-y divide-border-subtle font-mono text-[12px]">
               {SPECS.map((row) => (

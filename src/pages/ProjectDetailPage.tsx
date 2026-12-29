@@ -20,23 +20,23 @@ import { cn } from '../utils';
 function FeatureStatusBadge({ status }: { status?: 'implemented' | 'in-progress' | 'planned' }) {
   if (!status || status === 'implemented') {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 border border-border-main bg-bg px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-fg-secondary uppercase">
-        <CheckCircle2 className="h-3 w-3 text-accent" />
+      <span className="inline-flex shrink-0 items-center gap-1 border border-[var(--teal-border)] bg-status-soft px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-status uppercase">
+        <CheckCircle2 className="h-3 w-3 text-status" />
         DONE
       </span>
     );
   }
   if (status === 'in-progress') {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1 border border-accent/40 bg-accent-soft px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-accent uppercase">
+      <span className="inline-flex shrink-0 items-center gap-1 border border-[var(--amber-border)] bg-accent-soft px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-accent uppercase">
         <Clock className="h-3 w-3" />
         WIP
       </span>
     );
   }
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 border border-dashed border-accent/45 bg-bg px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-fg-muted uppercase">
-      <CircleDashed className="h-3 w-3 text-accent/80" />
+    <span className="inline-flex shrink-0 items-center gap-1 border border-dashed border-[var(--amber-border)] bg-bg px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-fg-muted uppercase">
+      <CircleDashed className="h-3 w-3 text-accent" />
       PLANNED
     </span>
   );
@@ -92,8 +92,8 @@ export default function ProjectDetailPage() {
               className={cn(
                 'border px-2 py-0.5 text-[10px]',
                 project.status === 'Completed'
-                  ? 'border-border-strong bg-surface text-fg-secondary'
-                  : 'border-accent/50 bg-accent-soft text-accent',
+                  ? 'border-[var(--teal-border)] bg-status-soft text-status'
+                  : 'border-[var(--amber-border)] bg-accent-soft text-accent',
               )}
             >
               {project.status}

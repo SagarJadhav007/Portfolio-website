@@ -49,17 +49,17 @@ const LOGO_MAP: Record<string, string> = {
   postman: postmanSvg,
 };
 
-/** Monochrome dark-ink logos that need inverting on dark backgrounds */
+/** Dark-ink brand marks adjusted so they stay crisp on both dark and light surfaces */
 const DARK_INVERT_KEYS = new Set(['express', 'github']);
 
-/** Official wordmark logos that look crisper slightly wider */
+/** Official wordmark logos rendered slightly wider for legibility */
 const WORDMARK_KEYS = new Set(['aws']);
 
 interface SkillIconProps {
   iconKey: string;
   name?: string;
   className?: string;
-  /** When true, logo stays transparent because Alfred physically occupies this slot */
+  /** When true, logo stays hidden because Alfred physically occupies this slot */
   hiddenForAlfred?: boolean;
 }
 
@@ -82,11 +82,14 @@ export function SkillIcon({
       loading="lazy"
       draggable={false}
       className={cn(
-        'select-none object-contain transition-all duration-200',
+        'select-none object-contain transition-transform duration-200 group-hover:scale-105',
         isWordmark ? 'h-6 w-9' : className,
+        // Always show authentic brand colors; keep dark-ink marks high-contrast in both themes
         isDarkInvert
-          ? 'opacity-65 dark:invert group-hover:opacity-100'
-          : 'grayscale opacity-65 group-hover:grayscale-0 group-hover:opacity-100',
+          ? 'opacity-95 dark:brightness-100 dark:invert'
+          : 'opacity-95 group-hover:opacity-100',
+        // Subtle contrast boost for bright yellow/white marks in light mode
+        iconKey === 'aws' && 'light:brightness-95 light:contrast-110',
         hiddenForAlfred && 'opacity-0 group-hover:opacity-0',
       )}
     />

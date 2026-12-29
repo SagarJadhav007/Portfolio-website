@@ -60,10 +60,10 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
             className="flex flex-col justify-between lg:col-span-5"
           >
             <div>
-              {/* Status Line */}
-              <div className="mb-6 inline-flex items-center gap-2.5 border border-border-main bg-surface px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] text-fg-secondary uppercase">
-                <span className="h-1.5 w-1.5 bg-accent shadow-[0_0_8px_var(--accent)]" />
-                <span>SYS_ONLINE</span>
+              {/* Status Line (teal = status) */}
+              <div className="mb-6 inline-flex items-center gap-2.5 border border-[var(--teal-border)] bg-status-soft px-3 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase">
+                <span className="h-1.5 w-1.5 bg-status" />
+                <span className="font-medium text-status">SYS_ONLINE</span>
                 <span className="text-border-strong">|</span>
                 <span className="text-accent">BACKEND · CLOUD · DEVOPS</span>
               </div>

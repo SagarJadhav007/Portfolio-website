@@ -703,7 +703,7 @@ export function IllustratedRoom({
         {/* Interactive legend strip (desktop) */}
         <div className="hidden items-center justify-between border-t border-border-main bg-surface px-3.5 py-2 font-mono text-[10px] text-fg-muted lg:flex">
           <span>[LAPTOP: TERMINAL] · [RACK: PROJECTS] · [SHELF: STACK] · [CUP: ALFRED]</span>
-          <span className={isLight ? 'text-[#9C6514]' : 'text-[#E5A24C]'}>
+          <span className="text-status">
             {isLight ? 'MORNING // LAMP OFF' : 'DUSK // LAMP ON'}
           </span>
         </div>

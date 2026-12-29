@@ -138,7 +138,7 @@ export function CoffeePourIllustration({
         {/* Waiting silhouette spot shown briefly ONLY while Alfred glides over */}
         {!alfredPresent && (
           <div className="mb-10 flex flex-col items-center gap-1.5 font-mono text-[9.5px] tracking-widest text-fg-muted uppercase">
-            <span className="h-1.5 w-1.5 animate-pulse bg-[#D99559]" />
+            <span className="h-1.5 w-1.5 animate-pulse bg-status" />
             <span>awaiting butler</span>
           </div>
         )}
@@ -171,14 +171,14 @@ export function CoffeePourIllustration({
       {/* Compact minimal progress line directly underneath (no outer box) */}
       <div className="w-[152px] font-mono sm:w-[164px]">
         <div className="mb-1 flex items-center justify-between text-[10px] tracking-wider">
-          <span className={isPouring || sent ? 'text-[#D99559]' : 'text-fg-secondary'}>
+          <span className={isPouring || sent ? 'text-status' : 'text-fg-muted'}>
             {statusLabel}
           </span>
           <span className="text-fg-muted tabular-nums">{Math.round(clamped)}%</span>
         </div>
         <div className="h-[3px] w-full bg-border-main">
           <motion.div
-            className="h-full bg-gradient-to-r from-[#5A2D14] via-[#B46B35] to-[#E8B17D]"
+            className="h-full bg-accent"
             animate={{ width: `${clamped}%` }}
             transition={{ type: 'spring', stiffness: 100, damping: 20 }}
           />

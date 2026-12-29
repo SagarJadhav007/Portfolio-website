@@ -49,8 +49,8 @@ export function ProjectsSection() {
                   className={cn(
                     'shrink-0 border px-1.5 py-0.5 text-[9px] tracking-wider uppercase',
                     project.status === 'Completed'
-                      ? 'border-border-strong bg-bg text-fg-secondary'
-                      : 'border-accent/50 bg-accent-soft text-accent',
+                      ? 'border-[var(--teal-border)] bg-status-soft text-status'
+                      : 'border-[var(--amber-border)] bg-accent-soft text-accent',
                   )}
                 >
                   {project.status}

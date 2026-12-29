@@ -15,32 +15,6 @@ const CATEGORY_CODE: Record<Exclude<SkillCategory, 'All'>, string> = {
   Tools: 'TOOL',
 };
 
-const BRAND_HOVER_BORDER: Record<string, string> = {
-  java: '#E76F00',
-  javascript: '#F7DF1E',
-  typescript: '#3178C6',
-  python: '#3776AB',
-  spring: '#6DB33F',
-  node: '#539E43',
-  express: '#D4D9DF',
-  aws: '#FF9900',
-  docker: '#2496ED',
-  kubernetes: '#326CE5',
-  jenkins: '#D24939',
-  terraform: '#7B42BC',
-  argocd: '#EF7B4D',
-  prometheus: '#E6522C',
-  grafana: '#F46800',
-  postgres: '#336791',
-  mongo: '#47A248',
-  redis: '#DC382D',
-  supabase: '#3ECF8E',
-  git: '#F05032',
-  github: '#F0F2F5',
-  linux: '#FCC624',
-  postman: '#FF6C37',
-};
-
 export function SkillsSection() {
   const [activeCategory, setActiveCategory] = useState<SkillCategory>('All');
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
@@ -135,7 +109,6 @@ export function SkillsSection() {
             {visibleSkills.map((skill) => {
               const isJenkins = skill.iconKey === 'jenkins';
               const isHovered = hoveredKey === skill.iconKey;
-              const brandColor = BRAND_HOVER_BORDER[skill.iconKey];
 
               return (
                 <motion.div
@@ -147,13 +120,10 @@ export function SkillsSection() {
                   transition={{ duration: 0.16 }}
                   onMouseEnter={() => setHoveredKey(skill.iconKey)}
                   onMouseLeave={() => setHoveredKey(null)}
-                  style={{
-                    boxShadow:
-                      isHovered && brandColor
-                        ? `inset 0 -2px 0 0 ${brandColor}`
-                        : 'none',
-                  }}
                   className="group relative flex flex-col justify-between bg-surface p-3.5 transition-all duration-200 hover:bg-surface-elevated"
+                  style={{
+                    boxShadow: isHovered ? 'inset 0 -2px 0 0 var(--amber)' : 'none',
+                  }}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div

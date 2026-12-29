@@ -485,7 +485,7 @@ export function AlfredButler({ enabled }: AlfredButlerProps) {
                 <div>
                   <div className="flex items-center gap-2 font-mono text-[11.5px] font-semibold tracking-wider text-fg uppercase">
                     <span>Alfred</span>
-                    <span className="border border-border-main bg-surface px-1.5 py-0.5 text-[9px] font-normal text-fg-muted">
+                    <span className="border border-[var(--teal-border)] bg-status-soft px-1.5 py-0.5 text-[9px] font-normal text-status">
                       {engineMode === 'rag-api' ? 'RAG_LIVE' : 'LOCAL_KB'}
                     </span>
                   </div>

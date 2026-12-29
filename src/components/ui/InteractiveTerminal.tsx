@@ -8,7 +8,7 @@ import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 
 interface TerminalLine {
   id: number;
-  kind: 'boot' | 'cmd' | 'out' | 'accent' | 'error' | 'muted' | 'link';
+  kind: 'boot' | 'cmd' | 'out' | 'accent' | 'status' | 'error' | 'muted' | 'link';
   text: string;
   href?: string;
   route?: string;
@@ -57,7 +57,7 @@ export function InteractiveTerminal({ onToggleTheme }: InteractiveTerminalProps)
 
   const [lines, setLines] = useState<TerminalLine[]>([
     { id: 1, kind: 'muted', text: 'KERNEL_SHELL v2.4.0 :: node=bom-01 :: arch=x86_64' },
-    { id: 2, kind: 'accent', text: '[OK] mounting /home/sagar — 4 systems indexed' },
+    { id: 2, kind: 'status', text: '[OK] mounting /home/sagar — 4 systems indexed' },
     { id: 3, kind: 'muted', text: "Type 'help' or click a chip below to explore." },
   ]);
 
@@ -335,9 +335,9 @@ export function InteractiveTerminal({ onToggleTheme }: InteractiveTerminalProps)
             sagar@bom-01:~
           </span>
         </div>
-        <div className="flex items-center gap-2 text-[10px] text-fg-muted">
+        <div className="flex items-center gap-2 text-[10px] text-status">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 bg-accent" />
+            <span className="h-1.5 w-1.5 bg-status" />
             TTY/0
           </span>
         </div>
@@ -381,13 +381,15 @@ export function InteractiveTerminal({ onToggleTheme }: InteractiveTerminalProps)
           const tone =
             line.kind === 'cmd'
               ? 'text-fg font-medium'
-              : line.kind === 'accent'
-                ? 'text-accent'
-                : line.kind === 'error'
-                  ? 'text-rose-400 light:text-rose-700'
-                  : line.kind === 'muted'
-                    ? 'text-fg-muted'
-                    : 'text-fg-secondary';
+              : line.kind === 'status'
+                ? 'text-status'
+                : line.kind === 'accent'
+                  ? 'text-accent'
+                  : line.kind === 'error'
+                    ? 'text-rose-400 light:text-rose-700'
+                    : line.kind === 'muted'
+                      ? 'text-fg-muted'
+                      : 'text-fg-secondary';
           return (
             <p key={line.id} className={`whitespace-pre-wrap break-words ${tone}`}>
               {line.text}
