@@ -505,12 +505,44 @@ export function IllustratedRoom({
 
             {/* === CHESS PIECES === */}
             <g>
-              <path d="M392 246 L394 233 L398 233 L400 246 Z" fill="#272A32" stroke={c.deskStroke} strokeWidth="1" />
-              <circle cx="396" cy="231" r="2.6" fill="#323744" />
+              <path
+                d="M392 246 L394 233 L398 233 L400 246 Z"
+                fill="#272A32"
+                stroke={c.deskStroke}
+                strokeWidth={isLight ? 1.1 : 1}
+                strokeLinejoin="round"
+              />
+              <circle
+                cx="396"
+                cy="231"
+                r="2.6"
+                fill="#323744"
+                stroke={c.deskStroke}
+                strokeWidth={isLight ? 1 : 0.7}
+              />
               <path d="M396 226 L396 229 M394.5 227.5 L397.5 227.5" stroke="#D9A760" strokeWidth="1" />
-              <path d="M405 246 L407 235 Q410 232 414 236 L412 239 L413 246 Z" fill="#F0E5D3" stroke={c.deskStroke} strokeWidth="1" />
-              <path d="M418 246 L420 238 L423 238 L425 246 Z" fill="#E3D4BC" stroke={c.deskStroke} strokeWidth="0.9" />
-              <circle cx="421.5" cy="236.5" r="2" fill="#F0E5D3" />
+              <path
+                d="M405 246 L407 235 Q410 232 414 236 L412 239 L413 246 Z"
+                fill="#F0E5D3"
+                stroke={c.deskStroke}
+                strokeWidth={isLight ? 1.15 : 1}
+                strokeLinejoin="round"
+              />
+              <path
+                d="M418 246 L420 238 L423 238 L425 246 Z"
+                fill="#E3D4BC"
+                stroke={c.deskStroke}
+                strokeWidth={isLight ? 1.15 : 0.9}
+                strokeLinejoin="round"
+              />
+              <circle
+                cx="421.5"
+                cy="236.5"
+                r="2.1"
+                fill="#F0E5D3"
+                stroke={c.deskStroke}
+                strokeWidth={isLight ? 1.15 : 0.9}
+              />
             </g>
           </svg>
 

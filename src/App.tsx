@@ -8,6 +8,7 @@ import { Footer } from './components/layout/Footer';
 import { ScrollProgress } from './components/layout/ScrollProgress';
 import { CommandPalette } from './components/layout/CommandPalette';
 import { AlfredButler } from './components/ui/AlfredButler';
+import { BootLoader } from './components/ui/BootLoader';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -15,11 +16,15 @@ const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 
 function RouteLoadingFallback() {
   return (
-    <main className="container-editorial min-h-[60vh] py-16">
-      <div className="space-y-4">
-        <div className="h-4 w-32 animate-pulse rounded bg-surface" />
-        <div className="h-10 w-64 animate-pulse rounded bg-surface" />
-        <div className="h-24 w-full animate-pulse rounded-xl bg-surface" />
+    <main className="container-deck flex min-h-[60vh] items-center justify-center py-16">
+      <div className="hud-corners w-full max-w-[360px] border border-border-main bg-surface p-5 font-mono">
+        <div className="flex items-center justify-between text-[10.5px] tracking-widest text-fg-muted uppercase">
+          <span className="text-fg-secondary">&gt; LOADING_MODULE</span>
+          <span className="text-accent">...</span>
+        </div>
+        <div className="mt-4 h-[2px] w-full overflow-hidden bg-border-subtle">
+          <div className="h-full w-1/2 animate-pulse bg-fg-secondary" />
+        </div>
       </div>
     </main>
   );
@@ -30,6 +35,8 @@ function AppShell() {
   useCardSpotlight();
   const [commandOpen, setCommandOpen] = useState(false);
   const [butlerEnabled, setButlerEnabled] = useState(true);
+  const [showBootLoader, setShowBootLoader] = useState(true);
+  const [heroReady, setHeroReady] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -50,7 +57,7 @@ function AppShell() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-fg">
+    <div className="flex min-h-screen flex-col text-fg">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-1.5 focus:text-[13px] focus:font-medium focus:text-[#090909]"
@@ -72,7 +79,16 @@ function AppShell() {
         <AnimatePresence mode="wait">
           <Suspense fallback={<RouteLoadingFallback />}>
             <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage theme={theme} onToggleTheme={toggleTheme} />} />
+              <Route
+                path="/"
+                element={
+                  <HomePage
+                    theme={theme}
+                    onToggleTheme={toggleTheme}
+                    startTyping={heroReady}
+                  />
+                }
+              />
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
@@ -89,7 +105,16 @@ function AppShell() {
         onToggleTheme={toggleTheme}
       />
 
-      <AlfredButler enabled={butlerEnabled} />
+      <AlfredButler enabled={butlerEnabled && !showBootLoader} />
+
+      <AnimatePresence>
+        {showBootLoader && (
+          <BootLoader
+            onStartReveal={() => setHeroReady(true)}
+            onComplete={() => setShowBootLoader(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

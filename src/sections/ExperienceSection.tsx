@@ -116,41 +116,38 @@ export function ExperienceSection() {
               </span>
             </div>
 
-            <div className="flex-1 p-5 sm:p-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selected.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            <div className="grid flex-1 p-5 sm:p-6">
+              {/* Invisible sizer stack keeps the box height fixed to the tallest folder */}
+              {EXPERIENCE_FOLDERS.map((folder) => (
+                <div
+                  key={`sizer-${folder.id}`}
+                  aria-hidden="true"
+                  className="pointer-events-none invisible col-start-1 row-start-1 select-none"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle pb-5">
                     <div>
-                      <h3 className="text-[22px] font-bold tracking-[-0.02em] text-fg sm:text-[26px]">
-                        {selected.title}
-                      </h3>
-                      <p className="mt-1 font-mono text-[12px] text-fg-secondary">
-                        {selected.organization}
+                      <p className="text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]">
+                        {folder.title}
                       </p>
+                      <p className="mt-1 font-mono text-[12px]">{folder.organization}</p>
                     </div>
-                    <div className="flex flex-col items-start gap-1 font-mono text-[11px] text-fg-muted sm:items-end">
-                      <span className="text-fg-secondary">{selected.period}</span>
+                    <div className="flex flex-col items-start gap-1 font-mono text-[11px] sm:items-end">
+                      <span>{folder.period}</span>
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3 w-3" />
-                        {selected.location}
+                        {folder.location}
                       </span>
                     </div>
                   </div>
 
-                  <p className="mt-5 max-w-[66ch] text-[14.5px] leading-[1.72] text-fg-secondary">
-                    {selected.summary}
+                  <p className="mt-5 max-w-[66ch] text-[14.5px] leading-[1.72]">
+                    {folder.summary}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5 text-[14px] leading-[1.65] text-fg-secondary">
-                    {selected.highlights.map((item, i) => (
+                  <ul className="mt-5 space-y-2.5 text-[14px] leading-[1.65]">
+                    {folder.highlights.map((item, i) => (
                       <li key={i} className="flex gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -158,30 +155,93 @@ export function ExperienceSection() {
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-5">
                     <div className="flex flex-wrap gap-1.5">
-                      {selected.tags.map((tag) => (
+                      {folder.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="border border-border-main bg-surface px-2.5 py-1 font-mono text-[10.5px] text-fg-secondary"
+                          className="border border-border-main px-2.5 py-1 font-mono text-[10.5px]"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-
-                    {selected.repoUrl && (
-                      <a
-                        href={selected.repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1.5 border border-border-strong bg-surface px-3 py-1.5 font-mono text-[11px] text-fg transition-colors hover:border-accent hover:text-accent"
-                      >
+                    {folder.repoUrl && (
+                      <span className="inline-flex shrink-0 items-center gap-1.5 border border-border-strong px-3 py-1.5 font-mono text-[11px]">
                         <span>VIEW_REPO</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      </span>
                     )}
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                </div>
+              ))}
+
+              <div className="col-start-1 row-start-1 flex flex-col">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={selected.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex flex-1 flex-col"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle pb-5">
+                      <div>
+                        <h3 className="text-[22px] font-bold tracking-[-0.02em] text-fg sm:text-[26px]">
+                          {selected.title}
+                        </h3>
+                        <p className="mt-1 font-mono text-[12px] text-fg-secondary">
+                          {selected.organization}
+                        </p>
+                      </div>
+                      <div className="flex flex-col items-start gap-1 font-mono text-[11px] text-fg-muted sm:items-end">
+                        <span className="text-fg-secondary">{selected.period}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3 w-3" />
+                          {selected.location}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="mt-5 max-w-[66ch] text-[14.5px] leading-[1.72] text-fg-secondary">
+                      {selected.summary}
+                    </p>
+
+                    <ul className="mt-5 space-y-2.5 text-[14px] leading-[1.65] text-fg-secondary">
+                      {selected.highlights.map((item, i) => (
+                        <li key={i} className="flex gap-3">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {selected.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-border-main bg-surface px-2.5 py-1 font-mono text-[10.5px] text-fg-secondary"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      {selected.repoUrl && (
+                        <a
+                          href={selected.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1.5 border border-border-strong bg-surface px-3 py-1.5 font-mono text-[11px] text-fg transition-colors hover:border-accent hover:text-accent"
+                        >
+                          <span>VIEW_REPO</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </div>

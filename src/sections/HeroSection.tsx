@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
@@ -7,9 +7,13 @@ import type { Theme } from '../types';
 import { IllustratedRoom } from '../components/ui/IllustratedRoom';
 import { TerminalModal } from '../components/ui/TerminalModal';
 
+const HERO_NAME_LINES = ['Sagar', 'Jadhav'] as const;
+const HERO_NAME_FULL = 'Sagar\nJadhav';
+
 interface HeroSectionProps {
   theme: Theme;
   onToggleTheme?: () => void;
+  startTyping?: boolean;
 }
 
 function formatMumbaiTime(): string {
@@ -26,15 +30,55 @@ function formatMumbaiTime(): string {
   }
 }
 
-export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
+export function HeroSection({
+  theme,
+  onToggleTheme,
+  startTyping = true,
+}: HeroSectionProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [time, setTime] = useState(formatMumbaiTime);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [typedCount, setTypedCount] = useState(0);
   const { copied, copy } = useCopyToClipboard();
 
   useEffect(() => {
     const id = window.setInterval(() => setTime(formatMumbaiTime()), 1000);
     return () => window.clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setTypedCount(HERO_NAME_FULL.length);
+      return;
+    }
+
+    if (!startTyping) {
+      setTypedCount(0);
+      return;
+    }
+
+    let timeoutId: number;
+    let count = 0;
+
+    const tick = () => {
+      count += 1;
+      setTypedCount(count);
+      if (count < HERO_NAME_FULL.length) {
+        const nextChar = HERO_NAME_FULL[count];
+        timeoutId = window.setTimeout(tick, nextChar === '\n' ? 180 : 95);
+      }
+    };
+
+    timeoutId = window.setTimeout(tick, 180);
+    return () => window.clearTimeout(timeoutId);
+  }, [prefersReducedMotion, startTyping]);
+
+  const firstLineLen = HERO_NAME_LINES[0].length;
+  const typedLine1 = HERO_NAME_LINES[0].slice(0, Math.min(typedCount, firstLineLen));
+  const onSecondLine = typedCount > firstLineLen;
+  const typedLine2 = onSecondLine
+    ? HERO_NAME_LINES[1].slice(0, Math.max(0, typedCount - firstLineLen - 1))
+    : '';
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -68,15 +112,30 @@ export function HeroSection({ theme, onToggleTheme }: HeroSectionProps) {
                 <span className="text-fg-muted">BACKEND · CLOUD · DEVOPS</span>
               </div>
 
-              {/* Display Name with subtle metallic gradient */}
-              <h1 className="metallic-title text-[46px] leading-[0.95] font-bold tracking-[-0.04em] uppercase sm:text-[62px] lg:text-[68px]">
-                Sagar
-                <br />
-                Jadhav
-                <span
-                  aria-hidden="true"
-                  className="animate-caret ml-2 inline-block h-[0.72em] w-[0.22em] translate-y-[0.04em] bg-fg"
-                />
+              {/* Display Name — typed smoothly with blinking cursor, zero layout shift */}
+              <h1
+                aria-label="Sagar Jadhav"
+                className="grid text-[46px] leading-[0.95] font-bold tracking-[-0.04em] uppercase sm:text-[62px] lg:text-[68px]"
+              >
+                <span aria-hidden="true" className="invisible col-start-1 row-start-1 select-none">
+                  {HERO_NAME_LINES[0]}
+                  <br />
+                  {HERO_NAME_LINES[1]}
+                  <span className="ml-2 inline-block h-[0.72em] w-[0.22em]" />
+                </span>
+                <span aria-hidden="true" className="col-start-1 row-start-1">
+                  <span className="metallic-title">{typedLine1}</span>
+                  {!onSecondLine && (
+                    <span className="animate-caret ml-1 inline-block h-[0.72em] w-[0.2em] translate-y-[0.04em] bg-fg" />
+                  )}
+                  <br />
+                  {onSecondLine && (
+                    <>
+                      <span className="metallic-title">{typedLine2}</span>
+                      <span className="animate-caret ml-2 inline-block h-[0.72em] w-[0.2em] translate-y-[0.04em] bg-fg" />
+                    </>
+                  )}
+                </span>
               </h1>
 
               {/* Short intro */}

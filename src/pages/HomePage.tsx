@@ -14,9 +14,10 @@ import { ContactSection } from '../sections/ContactSection';
 interface HomePageProps {
   theme: Theme;
   onToggleTheme?: () => void;
+  startTyping?: boolean;
 }
 
-export function HomePage({ theme, onToggleTheme }: HomePageProps) {
+export function HomePage({ theme, onToggleTheme, startTyping = true }: HomePageProps) {
   const { hash } = useLocation();
 
   useDocumentMeta({
@@ -42,7 +43,11 @@ export function HomePage({ theme, onToggleTheme }: HomePageProps) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <HeroSection theme={theme} onToggleTheme={onToggleTheme} />
+      <HeroSection
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        startTyping={startTyping}
+      />
       <AboutSection />
       <ExperienceSection />
       <ProjectsSection />

@@ -4,7 +4,6 @@ import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { ProjectPreview } from '../components/ui/ProjectPreview';
-import { cn } from '../utils';
 
 export function ProjectsSection() {
   return (
@@ -15,7 +14,7 @@ export function ProjectsSection() {
       <div className="container-deck">
         <SectionHeader
           command="03 // DEPLOYED_SYSTEMS"
-          title="Selected Projects"
+          title="Projects"
           rightSlot={
             <span className="font-mono text-[11px] text-fg-muted">
               [0{PROJECTS.length} INDEXED]
@@ -45,16 +44,6 @@ export function ProjectsSection() {
                   <span className="text-border-strong">//</span>
                   <span className="truncate text-fg-muted">{project.domainLabel}</span>
                 </div>
-                <span
-                  className={cn(
-                    'shrink-0 border px-1.5 py-0.5 text-[9px] tracking-wider uppercase',
-                    project.status === 'Completed'
-                      ? 'border-border-strong bg-bg text-fg-secondary'
-                      : 'border-accent/50 bg-accent-soft text-accent',
-                  )}
-                >
-                  {project.status}
-                </span>
               </div>
 
               {/* Smaller Blueprint Preview */}
