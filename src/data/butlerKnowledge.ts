@@ -68,7 +68,7 @@ export const SECTION_PROMPTS: Record<string, SectionPromptConfig> = {
     suggestions: [
       'Tell me about FitX architecture',
       'How does SystemIQ’s LangGraph work?',
-      'What is the status of PA-Sabine and Docs / RCA?',
+      'How does Booking System prevent double-booking?',
     ],
   },
   github: {
@@ -111,13 +111,13 @@ export const SECTION_PROMPTS: Record<string, SectionPromptConfig> = {
       'How is the AWS VPC structured?',
     ],
   },
-  'project:pa-sabine': {
-    id: 'project:pa-sabine',
-    label: 'CASE // PA-SABINE',
-    dialogue: 'Questions about PA-Sabine’s stack or current progress?',
+  'project:booking-system': {
+    id: 'project:booking-system',
+    label: 'CASE // BOOKING',
+    dialogue: 'Want details on Redis seat holds, SQS, or the ECS stack?',
     suggestions: [
-      'Why use OpenRouter here?',
-      'What is implemented vs planned?',
+      'How does RedisSeatHoldService work?',
+      'How is Booking System deployed on AWS?',
     ],
   },
   'project:docs-rca': {

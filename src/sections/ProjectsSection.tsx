@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
@@ -6,6 +7,8 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { ProjectPreview } from '../components/ui/ProjectPreview';
 
 export function ProjectsSection() {
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+
   return (
     <section
       id="projects"
@@ -24,40 +27,48 @@ export function ProjectsSection() {
 
         {/* Compact, scannable 2×2 project grid */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {PROJECTS.map((project, index) => (
-            <motion.article
-              key={project.slug}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              transition={{
-                duration: 0.26,
-                delay: (index % 2) * 0.04,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="hud-corners spotlight-card group flex flex-col border border-border-main bg-surface transition-colors duration-200 hover:border-accent/60"
-            >
-              {/* Compact Top Telemetry Bar */}
-              <div className="flex items-center justify-between border-b border-border-main bg-surface-elevated px-3 py-1.5 font-mono text-[10px]">
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="font-semibold text-fg-secondary transition-colors group-hover:text-accent">PROC_{project.number}</span>
-                  <span className="text-border-strong">//</span>
-                  <span className="truncate text-fg-muted">{project.domainLabel}</span>
-                </div>
-              </div>
-
-              {/* Smaller Blueprint Preview */}
-              <Link
-                to={`/projects/${project.slug}`}
-                aria-label={`Read ${project.title} case study`}
-                className="block aspect-[16/5.4] w-full overflow-hidden border-b border-border-main"
+          {PROJECTS.map((project, index) => {
+            const isHovered = hoveredSlug === project.slug;
+            return (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
+                transition={{
+                  duration: 0.26,
+                  delay: (index % 2) * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                onMouseEnter={() => setHoveredSlug(project.slug)}
+                onMouseLeave={() => setHoveredSlug(null)}
+                onFocus={() => setHoveredSlug(project.slug)}
+                onBlur={() => setHoveredSlug(null)}
+                className="hud-corners spotlight-card group flex flex-col border border-border-main bg-surface transition-colors duration-200 hover:border-accent/60"
               >
-                <ProjectPreview
-                  variant={project.previewVariant}
-                  previewImage={project.previewImage}
-                  title={project.title}
-                />
-              </Link>
+                {/* Compact Top Telemetry Bar */}
+                <div className="flex items-center justify-between border-b border-border-main bg-surface-elevated px-3 py-1.5 font-mono text-[10px]">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="font-semibold text-fg-secondary transition-colors group-hover:text-accent">PROC_{project.number}</span>
+                    <span className="text-border-strong">//</span>
+                    <span className="truncate text-fg-muted">{project.domainLabel}</span>
+                  </div>
+                </div>
+
+                {/* Blueprint Preview + Animated Hover Demo Reel */}
+                <Link
+                  to={`/projects/${project.slug}`}
+                  aria-label={`Read ${project.title} case study`}
+                  className="block aspect-[16/6.2] w-full overflow-hidden border-b border-border-main"
+                >
+                  <ProjectPreview
+                    variant={project.previewVariant}
+                    previewImage={project.previewImage}
+                    hoverGif={project.hoverGif}
+                    title={project.title}
+                    isHovered={isHovered}
+                  />
+                </Link>
 
               {/* Compact Card Body */}
               <div className="flex flex-1 flex-col p-3.5">
@@ -135,8 +146,9 @@ export function ProjectsSection() {
                   </div>
                 </div>
               </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

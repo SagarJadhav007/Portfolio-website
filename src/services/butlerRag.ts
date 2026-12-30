@@ -112,7 +112,7 @@ export async function queryButler(params: {
   if (ranked.length === 0) {
     return {
       reply:
-        'My local archive only holds verified notes on Sagar’s profile, skills, education at VESIT, GitHub, and four core projects (SystemIQ, FitX, PA-Sabine, Docs / RCA). Once my remote RAG endpoint is connected, I can answer deeper questions from his code and docs.',
+        'My local archive only holds verified notes on Sagar’s profile, skills, education at VESIT, GitHub, and four core projects (SystemIQ, FitX, Booking System, Docs / RCA). Once my remote RAG endpoint is connected, I can answer deeper questions from his code and docs.',
       mode: 'local-kb',
       sources: [
         { title: 'Contact & Links', external: { label: 'Email Sagar', href: 'mailto:jadhavsagar1505@gmail.com' } },

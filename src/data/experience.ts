@@ -1,7 +1,17 @@
+import capgeminiLogo from '../assets/companies/capgemini-mark.svg';
+import smallFareLogo from '../assets/companies/smallfare-mark.svg';
+import indusGuruLogo from '../assets/companies/indusguru-mark.png';
+import vesitLogo from '../assets/companies/vesit-mark.png';
+
 export interface ExperienceFolder {
   id: string;
   folderName: string;
   kind: 'WORK' | 'EDUCATION';
+  /** Short display name shown prominently in the experience list & header */
+  companyName: string;
+  /** Official logo imported from src/assets/companies */
+  logo: string;
+  logoAlt: string;
   title: string;
   organization: string;
   location: string;
@@ -21,6 +31,9 @@ export const EXPERIENCE_FOLDERS: ExperienceFolder[] = [
     id: 'capgemini-ai',
     folderName: 'capgemini_ai_intern/',
     kind: 'WORK',
+    companyName: 'Capgemini',
+    logo: capgeminiLogo,
+    logoAlt: 'Capgemini logo',
     title: 'AI Intern',
     organization: 'Capgemini',
     location: 'Airoli, India',
@@ -38,6 +51,9 @@ export const EXPERIENCE_FOLDERS: ExperienceFolder[] = [
     id: 'small-fare-backend',
     folderName: 'small_fare_backend/',
     kind: 'WORK',
+    companyName: 'Small Fare',
+    logo: smallFareLogo,
+    logoAlt: 'Small Fare logo',
     title: 'Backend Developer Intern',
     organization: 'Small Fare',
     location: 'Remote',
@@ -55,6 +71,9 @@ export const EXPERIENCE_FOLDERS: ExperienceFolder[] = [
     id: 'indus-guru-frontend',
     folderName: 'indus_guru_frontend/',
     kind: 'WORK',
+    companyName: 'Indus Guru',
+    logo: indusGuruLogo,
+    logoAlt: 'Indus Guru logo',
     title: 'Frontend Developer Intern',
     organization: 'Indus Guru',
     location: 'Bandra, India',
@@ -72,6 +91,9 @@ export const EXPERIENCE_FOLDERS: ExperienceFolder[] = [
     id: 'vesit-edu-certs',
     folderName: 'vesit_edu_certs/',
     kind: 'EDUCATION',
+    companyName: 'VESIT',
+    logo: vesitLogo,
+    logoAlt: 'VESIT Mumbai logo',
     title: 'B.E. AI & Data Science · Certifications',
     organization: 'Vivekanand Education Society’s Institute of Technology (VESIT)',
     location: 'Mumbai, India',

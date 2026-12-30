@@ -74,10 +74,7 @@ export function ContactSection() {
             {/* Left: Warm Coffee Pour Scene */}
             <div className="flex flex-col justify-between border-b border-border-main bg-bg/75 p-5 sm:p-6 lg:col-span-5 lg:border-r lg:border-b-0">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.14em] text-fg-muted uppercase">
-                  // OVER_A_CUP_OF_COFFEE
-                </p>
-                <h3 className="mt-2 text-[26px] leading-[1.12] font-bold tracking-[-0.03em] text-fg uppercase sm:text-[30px]">
+                <h3 className="text-[26px] leading-[1.12] font-bold tracking-[-0.03em] text-fg uppercase sm:text-[30px]">
                   {PROFILE.contactHeading}
                 </h3>
                 <p className="mt-3 text-[14px] leading-[1.68] text-fg-secondary">

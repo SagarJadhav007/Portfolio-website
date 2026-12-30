@@ -99,7 +99,9 @@ export interface ProjectData {
   liveUrl?: string;
   /** Optional path to real repo screenshot/asset; falls back to curated monochrome visual */
   previewImage?: string;
-  previewVariant: 'systemiq' | 'fitx' | 'pa-sabine' | 'docs-rca';
+  /** Optional path to recorded .gif/.webp demo clip played smoothly on card hover */
+  hoverGif?: string;
+  previewVariant: 'systemiq' | 'fitx' | 'booking-system' | 'docs-rca';
   overview: string;
   problem: string;
   solution: string;

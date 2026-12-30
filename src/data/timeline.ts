@@ -32,7 +32,7 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     id: 'agentic-systems-focus',
     type: 'project-focus',
     title: 'Stateful Backend & Agentic Workflows',
-    organization: 'Self-Directed Engineering · SystemIQ & PA-Sabine',
+    organization: 'Self-Directed Engineering · SystemIQ & Booking System',
     location: 'Mumbai, India',
     period: 'Project Work',
     description:

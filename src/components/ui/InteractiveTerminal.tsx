@@ -29,11 +29,11 @@ const KNOWN_COMMANDS = [
   'skills',
   'cat systemiq',
   'cat fitx',
-  'cat pa-sabine',
+  'cat booking-system',
   'cat docs-rca',
   'open systemiq',
   'open fitx',
-  'open pa-sabine',
+  'open booking-system',
   'open docs-rca',
   'contact',
   'resume',
@@ -108,7 +108,7 @@ export function InteractiveTerminal({ onToggleTheme }: InteractiveTerminalProps)
         { kind: 'out', text: '  whoami              identity & engineering focus' },
         { kind: 'out', text: '  about               background & education' },
         { kind: 'out', text: '  ls | projects       list deployed & active systems' },
-        { kind: 'out', text: '  cat <slug>          inspect project (systemiq, fitx, pa-sabine, docs-rca)' },
+        { kind: 'out', text: '  cat <slug>          inspect project (systemiq, fitx, booking-system, docs-rca)' },
         { kind: 'out', text: '  open <slug>         launch full case study page' },
         { kind: 'out', text: '  stack | skills      grouped technical registry' },
         { kind: 'out', text: '  contact             email (auto-copy) & social links' },
@@ -158,7 +158,7 @@ export function InteractiveTerminal({ onToggleTheme }: InteractiveTerminalProps)
       if (!project) {
         append([
           header,
-          { kind: 'error', text: `cat: ${arg}: No such project. Try: systemiq, fitx, pa-sabine, docs-rca` },
+          { kind: 'error', text: `cat: ${arg}: No such project. Try: systemiq, fitx, booking-system, docs-rca` },
         ]);
         return;
       }
@@ -185,7 +185,7 @@ export function InteractiveTerminal({ onToggleTheme }: InteractiveTerminalProps)
       if (!project) {
         append([
           header,
-          { kind: 'error', text: `open: unknown target '${arg}'. Valid: systemiq, fitx, pa-sabine, docs-rca` },
+          { kind: 'error', text: `open: unknown target '${arg}'. Valid: systemiq, fitx, booking-system, docs-rca` },
         ]);
         return;
       }

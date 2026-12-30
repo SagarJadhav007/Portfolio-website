@@ -7,7 +7,6 @@ import { cn } from '../utils';
 
 const KIND_BADGE = {
   WORK: 'ROLE',
-  PROJECT_EXP: 'HANDS_ON',
   EDUCATION: 'DEGREE',
 } as const;
 
@@ -33,7 +32,7 @@ export function ExperienceSection() {
         />
 
         <div className="grid grid-cols-1 gap-px border border-border-main bg-border-main lg:grid-cols-12">
-          {/* Left: Folder Explorer */}
+          {/* Left: Original Folder Explorer */}
           <div className="flex flex-col bg-surface lg:col-span-4">
             <div className="flex items-center justify-between border-b border-border-main bg-surface-elevated px-4 py-2.5 font-mono text-[10.5px] tracking-widest uppercase">
               <span className="text-fg-secondary">~/experience</span>
@@ -43,7 +42,7 @@ export function ExperienceSection() {
             <div
               role="tablist"
               aria-label="Experience folders"
-              className="flex flex-row overflow-x-auto divide-x divide-border-subtle no-scrollbar lg:flex-col lg:divide-x-0 lg:divide-y"
+              className="no-scrollbar flex flex-row divide-x divide-border-subtle overflow-x-auto lg:flex-col lg:divide-x-0 lg:divide-y"
             >
               {EXPERIENCE_FOLDERS.map((folder, idx) => {
                 const isActive = folder.id === selected.id;
@@ -55,7 +54,7 @@ export function ExperienceSection() {
                     aria-selected={isActive}
                     onClick={() => setSelectedId(folder.id)}
                     className={cn(
-                      'group relative flex min-w-[210px] shrink-0 cursor-pointer flex-col gap-1.5 px-4 py-4 text-left transition-colors lg:min-w-0 lg:w-full',
+                      'group relative flex min-w-[220px] shrink-0 cursor-pointer flex-col gap-1.5 px-4 py-4 text-left transition-colors lg:w-full lg:min-w-0',
                       isActive
                         ? 'bg-accent-soft text-fg'
                         : 'text-fg-secondary hover:bg-surface-elevated/70 hover:text-fg',
@@ -78,8 +77,17 @@ export function ExperienceSection() {
                         )}
                         <span className="truncate">{folder.folderName}</span>
                       </span>
-                      <span className="shrink-0 font-mono text-[9.5px] text-fg-muted">
-                        0{idx + 1}
+                      <span className="inline-flex shrink-0 items-center gap-1.5">
+                        <img
+                          src={folder.logo}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          className="h-4 w-4 object-contain"
+                        />
+                        <span className="font-mono text-[9.5px] text-fg-muted">
+                          0{idx + 1}
+                        </span>
                       </span>
                     </div>
 
@@ -105,7 +113,7 @@ export function ExperienceSection() {
           </div>
 
           {/* Right: Opened Folder Details */}
-          <div className="hud-corners spotlight-card flex min-h-[340px] flex-col bg-bg lg:col-span-8">
+          <div className="hud-corners spotlight-card flex flex-col bg-bg lg:col-span-8">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-main bg-surface-elevated px-4 py-2.5 font-mono text-[10.5px]">
               <span className="inline-flex items-center gap-2 text-fg-secondary">
                 <FileCode2 className="h-3.5 w-3.5 text-accent" />
@@ -125,11 +133,17 @@ export function ExperienceSection() {
                   className="pointer-events-none invisible col-start-1 row-start-1 select-none"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle pb-5">
-                    <div>
-                      <p className="text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]">
-                        {folder.title}
-                      </p>
-                      <p className="mt-1 font-mono text-[12px]">{folder.organization}</p>
+                    <div className="flex items-center gap-3.5">
+                      <div className="h-10 w-10 shrink-0 border border-border-main" />
+                      <div>
+                        <p className="text-[22px] leading-tight font-bold tracking-[-0.02em] sm:text-[26px]">
+                          {folder.companyName}
+                        </p>
+                        <p className="mt-0.5 text-[13.5px] font-medium">{folder.title}</p>
+                        {folder.organization !== folder.companyName && (
+                          <p className="mt-0.5 font-mono text-[11px]">{folder.organization}</p>
+                        )}
+                      </div>
                     </div>
                     <div className="flex flex-col items-start gap-1 font-mono text-[11px] sm:items-end">
                       <span>{folder.period}</span>
@@ -185,14 +199,31 @@ export function ExperienceSection() {
                     className="flex flex-1 flex-col"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border-subtle pb-5">
-                      <div>
-                        <h3 className="text-[22px] font-bold tracking-[-0.02em] text-fg sm:text-[26px]">
-                          {selected.title}
-                        </h3>
-                        <p className="mt-1 font-mono text-[12px] text-fg-secondary">
-                          {selected.organization}
-                        </p>
+                      <div className="flex items-center gap-3.5">
+                        {/* Compact icon-only brand mark (no wordmark text) */}
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-border-main bg-surface p-1.5">
+                          <img
+                            src={selected.logo}
+                            alt={selected.logoAlt}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+
+                        <div className="min-w-0">
+                          <h3 className="text-[22px] leading-tight font-bold tracking-[-0.02em] text-fg sm:text-[26px]">
+                            {selected.companyName}
+                          </h3>
+                          <p className="mt-0.5 text-[13.5px] font-medium text-fg-secondary">
+                            {selected.title}
+                          </p>
+                          {selected.organization !== selected.companyName && (
+                            <p className="mt-0.5 font-mono text-[11px] text-fg-muted">
+                              {selected.organization}
+                            </p>
+                          )}
+                        </div>
                       </div>
+
                       <div className="flex flex-col items-start gap-1 font-mono text-[11px] text-fg-muted sm:items-end">
                         <span className="text-fg-secondary">{selected.period}</span>
                         <span className="inline-flex items-center gap-1">

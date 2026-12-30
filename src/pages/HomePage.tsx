@@ -21,7 +21,7 @@ export function HomePage({ theme, onToggleTheme, startTyping = true }: HomePageP
   const { hash } = useLocation();
 
   useDocumentMeta({
-    title: 'Sagar Jadhav // Backend, Cloud & Distributed Systems',
+    title: 'Sagar Jadhav',
     description:
       'Engineering portfolio of Sagar Jadhav — B.E. AI & Data Science at VESIT, Mumbai. Backend engineering, cloud infrastructure, DevOps, and distributed systems.',
   });

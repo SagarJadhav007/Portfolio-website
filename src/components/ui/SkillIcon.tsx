@@ -85,8 +85,8 @@ export function SkillIcon({
         'select-none object-contain transition-all duration-200',
         isWordmark ? 'h-6 w-9' : className,
         isDarkInvert
-          ? 'opacity-65 dark:invert group-hover:opacity-100'
-          : 'grayscale opacity-65 group-hover:grayscale-0 group-hover:opacity-100',
+          ? 'opacity-65 dark:invert light:opacity-95 group-hover:opacity-100'
+          : 'grayscale opacity-65 light:grayscale-0 light:opacity-100 group-hover:grayscale-0 group-hover:opacity-100',
         hiddenForAlfred && 'opacity-0 group-hover:opacity-0',
       )}
     />
