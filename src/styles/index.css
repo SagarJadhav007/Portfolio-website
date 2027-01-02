@@ -152,7 +152,19 @@ html.light {
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 192px 192px, 192px 192px, 48px 48px, 48px 48px;
     background-position: -1px -1px;
-    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  /* Unified GPU-composited circular View Transition for theme switching */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+  ::view-transition-new(root) {
+    z-index: 9999;
   }
 
   ::selection {
@@ -314,6 +326,94 @@ html.light {
 
 .animate-butler-float {
   animation: butler-float 3.2s ease-in-out infinite;
+}
+
+/* Pure GPU-composited pull-chain lamp animations (zero JS frame overhead) */
+@keyframes chain-idle-sway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(2.2deg);
+  }
+  75% {
+    transform: rotate(-2.2deg);
+  }
+}
+
+@keyframes chain-kick-sway {
+  0% {
+    transform: rotate(0deg);
+  }
+  16% {
+    transform: rotate(-9.5deg);
+  }
+  34% {
+    transform: rotate(6.8deg);
+  }
+  52% {
+    transform: rotate(-4.2deg);
+  }
+  68% {
+    transform: rotate(2.4deg);
+  }
+  84% {
+    transform: rotate(-1.1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes chain-pull-yank {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(0, 22px, 0);
+  }
+  44% {
+    transform: translate3d(0, -4px, 0);
+  }
+  66% {
+    transform: translate3d(0, 2.5px, 0);
+  }
+  84% {
+    transform: translate3d(0, -1px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes chain-slit-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.chain-swing-idle {
+  transform-origin: 50% 0%;
+  will-change: transform;
+  animation: chain-idle-sway 5.2s ease-in-out infinite;
+}
+
+.chain-swing-kick {
+  transform-origin: 50% 0%;
+  will-change: transform;
+  animation: chain-kick-sway 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chain-pull-active {
+  will-change: transform;
+  animation: chain-pull-yank 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chain-slit-glow {
+  animation: chain-slit-pulse 3.2s ease-in-out infinite;
 }
 
 ::-webkit-scrollbar {

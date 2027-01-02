@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Bot, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Bot, Menu, Search, X } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import type { Theme } from '../../types';
 import { cn } from '../../utils';
+import { PullChainToggle } from '../ui/PullChainToggle';
 
 interface NavbarProps {
   theme: Theme;
-  onToggleTheme: () => void;
+  onToggleTheme: (origin?: { x: number; y: number }) => void;
   onOpenCommandPalette: () => void;
   butlerEnabled: boolean;
   onToggleButler: () => void;
@@ -167,16 +168,6 @@ export function Navbar({
             <Bot className="h-3.5 w-3.5" />
             <span className="hidden lg:inline">ALFRED</span>
           </button>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="flex h-14 w-12 cursor-pointer items-center justify-center text-fg-secondary transition-colors hover:bg-surface hover:text-accent"
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
         </div>
 
         {/* Mobile Controls */}
@@ -195,21 +186,11 @@ export function Navbar({
             aria-label={butlerEnabled ? 'Hide Alfred assistant' : 'Show Alfred assistant'}
             title={butlerEnabled ? 'Alfred active (click to hide)' : 'Enable Alfred assistant'}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 border-r border-border-main px-3 py-[18px] font-mono text-[10.5px] tracking-wider transition-colors hover:bg-surface',
+              'flex h-8 w-8 cursor-pointer items-center justify-center border border-border-main bg-surface transition-colors',
               butlerEnabled ? 'text-accent' : 'text-fg-muted',
             )}
           >
             <Bot className="h-3.5 w-3.5" />
-            <span className="hidden lg:inline">ALFRED</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center border border-border-main bg-surface text-fg-secondary"
-          >
-            {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
           <button
             type="button"
@@ -222,6 +203,9 @@ export function Navbar({
           </button>
         </div>
       </nav>
+
+      {/* Swinging pull-chain lamp theme switch hanging from the right edge of the navbar */}
+      <PullChainToggle theme={theme} onToggle={onToggleTheme} hidden={mobileOpen} />
 
       {/* Mobile Dropdown */}
       <AnimatePresence>
